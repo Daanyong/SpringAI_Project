@@ -17,6 +17,10 @@ public class AiRunner implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) throws Exception {
-
+        String answer = chatClient.prompt()
+                .user("Spring AI를 한 문장으로 요약해 줘.")
+                .call()
+                .content();
+        System.out.println("answer = " + answer);
     }
 }
